@@ -1,26 +1,35 @@
-continuar = 'sim'
 
-while continuar in ['sim', 's']: 
+menu_opcoes = ['soma', 'subtracao', 'divisao', 'multiplicacao'] 
 
+def parte_menu():
     print('---CALCULADORA---')
 
-    opcoes = ['soma', 'subtracao', 'divisao', 'multiplicacao'] 
-
-    menu = [f'{formas} - {num}'for formas, num in enumerate(opcoes, 1)]
+    menu = [f'{formas} - {num}'for formas, num in enumerate(menu_opcoes, 1)]
 
     for mostrar_menu in menu:
         print(mostrar_menu)
 
+continuar = 'sim'
+
+while continuar in ['sim', 's']: 
+
+    parte_menu()
+
     print()
     print('digite a operacao q deseja: ')
 
+    
     while True:
-        operacao = str(input('operacao: ')).strip().lower()
+        escolha = input('operacao: ').strip().lower()
 
-        if operacao not in opcoes:
-            print('erro, tente novamente')
-        else: 
+        if escolha in ['1','2','3','4']:
+            operacao = menu_opcoes[int(escolha) - 1]
+            break 
+        elif escolha in menu_opcoes:
+            operacao = escolha
             break
+        else: 
+            print('erro, tente novamente')
 
     while True: 
         try: 
@@ -65,7 +74,7 @@ while continuar in ['sim', 's']:
                     div = divisao(numero, numero2)
                     print(f'a divisao dos itens é {div}')
                     break
-        else: 
+        elif operacao == 'multiplicacao': 
             multiplicacao = mult(numero, numero2)
             print(f'a multiplicacao dos itens é {multiplicacao}')
 
