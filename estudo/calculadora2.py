@@ -1,4 +1,3 @@
-
 menu_opcoes = ['soma', 'subtracao', 'divisao', 'multiplicacao'] 
 
 def parte_menu():
@@ -30,6 +29,7 @@ while continuar in ['sim', 's']:
             break
         else: 
             print('erro, tente novamente')
+
 
     while True: 
         try: 
