@@ -2,7 +2,7 @@
 #Um programa Python com um menu funcional: adicionar livro, listar livros, remover livro, atualizar quantidade, registrar empréstimo, exibir histórico de empréstimos e sair
 #Os livros armazenados em um dicionário, seguindo a estrutura pedida (título como chave; autor e quantidade como valores)
 #O histórico de empréstimos armazenado em uma lista, com título e quantidade emprestada em cada entrada
-menu_opcoes = ['adicionar livro', 'listar livros', 'remover livros', 'atualizar quantidade', 'registrar emprestimo', 'exibir historico de emprestimos', 'sair']
+menu_opcoes = ['adicionar livro', 'listar livros', 'remover livro', 'atualizar quantidade', 'registrar emprestimo', 'exibir historico de emprestimos', 'sair']
 
 def menu_principal(): 
     print('---menu---')
@@ -74,6 +74,8 @@ biblioteca = {
     }
 }
 
+
+
 class organizador_biblioteca(): 
     def __init__(self):
         pass
@@ -88,24 +90,115 @@ class organizador_biblioteca():
             print()
             print(f'{titulo} - autor - {autor} quantidade - {quantidade}')
 
-    def verificador_titulo(self):
-        opcao = input('digite sua opcao').strip()
-        while True:
-            if opcao not in biblioteca:
-                print('opcao n existe nessa biblioteca, tente novamente')
-                opcao = input('digite sua opcao: ').strip()
+def verificador_titulo():
+    opcao = input('digite sua opcao: ').strip()
+    while True:
+        if opcao not in biblioteca:
+            print('opcao n existe nessa biblioteca, tente novamente')
+            opcao = input('digite sua opcao: ').strip()
+        else:
+            return opcao
+
+def adicionar_titulo():
+    titulo = input('titulo: ').strip()
+    
+    print('digite o autor')
+    autor = input('autor: ').strip()
+    
+    print('digite a quantidade de livros')
+    while True: 
+        try:
+            quantidade = int(input('quantidade: '))
+
+            if quantidade <= 0:
+                print('digite uma quantidade maior que zero ')
             else:
-                return opcao
+                break
+
+        except ValueError:
+            print('digite apenas numeros ')
+    
+    if titulo in biblioteca: 
+        print('esse livro ja tem na nossa biblioteca a quantidade esta se aderindo a nossa')
+        biblioteca[titulo]['quantidade'] += quantidade
+    
+    else:
+        biblioteca[titulo] = {
+            'autor': autor,
+            'quantidade': quantidade
+            }
+        print('livro cadastrado com sucesso')
+    
 
 def remover_titulo(titulo): 
     del biblioteca[titulo]
     print('o item removido com sucesso !!!')
 
-# registro de emprestimo
-emprestimo = 0 
+def atualizar_quantidade():
+    titulo = input('digite o titulo: ').strip()
+
+    if titulo not in biblioteca:
+        print('livro nao encontrado')
+        return
+    
+  
+    while True:
+        try:
+            quantidade = int(input('quantidade: '))
+
+            if quantidade <= 0:
+                print('opcao invalida, n aceitamos numeros negativos')
+                continue
+
+            else:
+                biblioteca[titulo]['quantidade'] = quantidade
+                print()
+                print('quantidade atualizada !!!')
+                break
+        except ValueError:
+            print('digite apenas numeros')
+
+#historico de emprestimo
 historico = []
 
 
+def emprestimo_de_titulos(titulo):
+    while True: 
+        try:
+            quantidade = int(input('quantidade: '))
+
+            if quantidade <= 0:
+                print('digite um numero maior que 0/zero ')
+                continue
+
+            if biblioteca[titulo]['quantidade'] == 0:
+                print('impossivel fazer o emprestimo desse titulo')
+                return
+    
+    
+            elif quantidade > biblioteca[titulo]['quantidade']:
+                print('impossivel realizar o emprestimo') 
+    
+            else: 
+                biblioteca[titulo]['quantidade'] -= quantidade 
+                    
+                print('emprestimo realizado')
+    
+                historico.append({
+                    'titulo': titulo,
+                    'quantidade': quantidade
+                })
+                break
+
+        except ValueError: 
+            print('digite apenas numeros')
+
+def historico_de_emprestimo():
+    if len(historico) == 0:
+        print('nenhum emprestimo realizado')
+    else:
+        print(f'voce realizou {len(historico)} emprestimos')
+        print(f'voce pegou esses titulos: {historico}')
 
 continuar = 'sim'
 while continuar in ['sim', 's']:
@@ -155,33 +248,8 @@ while continuar in ['sim', 's']:
 #adicionar titulos - 1
     if opcao  == '1':
         print('adicione um titulo')
-        titulo = input('titulo: ').strip()
 
-        print('digite o autor')
-        autor = input('autor: ').strip()
-
-        print('digite a quantidade de livros')
-        while True: 
-            try:
-                quantidade = int(input('quantidade: '))
-                break
-            except ValueError:
-                print('digite apenas numeros ')
-
-        while quantidade <= 0:
-            print('digite uma quantidade maior que zero')
-            quantidade = int(input('quantidade: '))
-
-        if titulo in biblioteca: 
-            print('esse livro ja tem na nossa biblioteca a quantidade esta se aderindo a nossa')
-            biblioteca[titulo]['quantidade'] += quantidade
-
-        else:
-            biblioteca[titulo] = {
-                'autor': autor,
-                'quantidade': quantidade
-                }
-            print('livro cadastrado com sucesso')
+        adicionar_titulo()
 
 
 #listar titulos - 2
@@ -190,44 +258,31 @@ while continuar in ['sim', 's']:
         biblioteca_organizada.biblioteca_organizada()
 
 
-#remover titulos - 3
+#remover titulo - 3
     elif opcao == '3':
         biblioteca_organizada = organizador_biblioteca()
         biblioteca_organizada.biblioteca_organizada()
+
         print()
         print('deseja titulo deseja remover? ')
 
-        verificar = organizador_biblioteca()
-        titulo = verificar.verificador_titulo()
+        titulo = verificador_titulo()
 
         remover_titulo(titulo)
 
         print(biblioteca)
 
-#adicionar quantidade - 4
+#atualizar quantidade - 4
     elif opcao == '4':
         biblioteca_organizada = organizador_biblioteca()
         biblioteca_organizada.biblioteca_organizada()
 
         print()
-        print('escolha o titulo e a quantidade pra adcionar a ele')
+        print('escolha o titulo e atualize sua quantidade')
         print()
 
-#verificar titulo 
-
-        verificar = organizador_biblioteca()
-        titulo = verificar.verificador_titulo()
-
-        print('digite a quantidade que vc quer adcionar:')
-        quantidade = int(input('quantidade'))
-        while True:
-            if quantidade <= 0:
-                print('opcao invalida, n aceitamos numeros negativos')
-                quantidade = int(input('quantidade: '))
-            else:
-                biblioteca[titulo]['quantidade'] = quantidade
-                break
-
+# atualizar quantidade
+        atualizar_quantidade()
 
 #registrar o emprestimo
     elif opcao == '5': 
@@ -237,47 +292,14 @@ while continuar in ['sim', 's']:
 
         print('escolha qual titulo deseja realizar o emprestimo ')
 
-        verificar = organizador_biblioteca()
-        titulo = verificar.verificador_titulo()
+        titulo = verificador_titulo()
 
-        print()
-        print('digite a quantidade de livros que gostaria de pegar')
+        emprestimo_de_titulos(titulo)
 
-        quantidade = int(input('quantidade'))
-        while True:
-            if biblioteca[titulo]['quantidade'] == 0:
-                print('impossivel fazer o emprestimo desse titulo')
-                break
-
-            elif quantidade <= 0:
-                print('digite um numero maior que 0/zero ')
-                quantidade = int(input('quantidade'))
-
-            elif quantidade > biblioteca[titulo]['quantidade']:
-                print('impossivel realizar o emprestimo') 
-                quantidade = int(input('quantidade'))
-
-            else: 
-                biblioteca[titulo]['quantidade'] -= quantidade 
-                
-                print('emprestimo realizado')
-
-                historico.append({
-                    'titulo': titulo,
-                    'quantidade': quantidade
-                })
-
-                emprestimo += 1
-                break
-
+#historico de emprestimos
     elif opcao == '6': 
-        print('registro de emprestimos')
-
-        if emprestimo == 0:
-            print('nenhum emprestimo realizado')
-        else: 
-            print(f'voce realizou {emprestimo}')
-            print(f'voce pegou esses titulos: {historico}')
+        print('historico de emprestimos')
+        historico_de_emprestimo()
 #loop
     print('digite se gostaria de continuar')
     continuar = input('escolha sim/nao: ')
