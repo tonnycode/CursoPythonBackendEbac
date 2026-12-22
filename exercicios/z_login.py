@@ -4,8 +4,10 @@ app = FastAPI()
 
 usuarios = []
 
+# o Body() é usado pra receber informacoes no corpo requisitado, pode receber em JSON
 @app.post('/cadastro')
 def cadastro(nome: str = Body(), email: str = Body(), senha: str = Body()):
+#id automatico
     id = len(usuarios) + 1
     cadastro_usuarios = {
         'id': id,
@@ -14,11 +16,12 @@ def cadastro(nome: str = Body(), email: str = Body(), senha: str = Body()):
         'senha': senha
     }
     if not nome.strip() or not email.strip() or not senha.strip():
+#mensagem de erro usando o sistema http
         raise HTTPException(
             status_code=400,
             detail='campo vazio'
         )
-
+#necessario sempre percorre a lista ja q ele recebe a biblioteca
     for usuario in usuarios:
         if usuario['email'] == email:
 
@@ -57,7 +60,7 @@ def listar_usuarios():
             'nome': usuario['nome'],
             'email': usuario['email'] 
         })
-        
+
     return listar 
 
 @app.get('/usuarios/{id}')
