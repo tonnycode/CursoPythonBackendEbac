@@ -31,7 +31,6 @@ def realizar_deposito():
 
     except ValueError:
         print('digite apenas numeros')
-
     print()
 
 def realizar_saque():
@@ -39,8 +38,8 @@ def realizar_saque():
     print(f'seu saldo atual é {meu_saldo}')
     try:
         saque = float(input('valor do saque: '))
-        if saque <= meu_saldo:
-            print('digite valores positivos')
+        if saque <= 0:
+            print('erro')
         if saque > meu_saldo:
             print('saldo insuficiente')
         else:
@@ -56,24 +55,30 @@ def realizar_saque():
 
 def historico_movimentacao():
     print('---historico de emprestimos---')
-    for historico in historico_geral:
-        if historico == '':
-            print('nao tem historico nenhum')
-        else:
-            print(historico)
+    if not historico_geral:
+        print('nao existe movimentacao')
+    else: 
+        for historico in historico_geral:
+            print(f'tipo: {historico['tipo']}')
+            print(f'valor: {historico['valor']}')
     print()
 
 while True:
     menu_principal()
     print()
     while True:
-        opcao = int(input('escolha a opcao: '))
-        if opcao in [1, 2, 3, 4, 5]: 
-            break
-        else:
-            print('opcao invalida')
-            print()
+        try: 
+            opcao = int(input('escolha a opcao: '))
+            if opcao in [1, 2, 3, 4, 5]: 
+                break
+            else:
+                print('opcao invalida')
+                print()
+                continue
+        except ValueError:
+            print('nao tem essa opcao ')
             continue
+
     if opcao == 5: 
         print('obrigado por usar meu programa')
         break
