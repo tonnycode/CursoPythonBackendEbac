@@ -40,7 +40,7 @@ def realizar_saque():
         saque = float(input('valor do saque: '))
         if saque <= 0:
             print('erro')
-        if saque > meu_saldo:
+        elif saque > meu_saldo:
             print('saldo insuficiente')
         else:
             meu_saldo -= saque
@@ -59,8 +59,8 @@ def historico_movimentacao():
         print('nao existe movimentacao')
     else: 
         for historico in historico_geral:
-            print(f'tipo: {historico['tipo']}')
-            print(f'valor: {historico['valor']}')
+            print(f"tipo: {historico['tipo']}")
+            print(f"valor: {historico['valor']}")
     print()
 
 while True:

@@ -33,7 +33,11 @@ def cadastrar_produto():
     nome = input('nome do produto: ')
     preco = float(input('preco: '))
     quantidade = int(input('quantidade: '))
-    
+
+    if preco <= 0 or quantidade <= 0 :
+        print('valores invalidos')
+        return
+
     novo_produto = Produtos(       #nao precisa herdar necessarimente a classe dos produtos,chamando igua uma funcao
         id = id,
         nome = nome,
@@ -73,6 +77,7 @@ def atualizar_produtos():
 
                     if preco <=  0 or quantidade < 0:
                         print('valores invalidos')
+                        return
                     else:
                         i.preco = preco
                         i.quantidade = quantidade
@@ -82,6 +87,8 @@ def atualizar_produtos():
                 break 
     if not encontrado:
         print('produto nao encontrado')
+
+historico = []
 
 def entrada_estoque():
     encontrado = False
@@ -103,6 +110,12 @@ def entrada_estoque():
                         i.quantidade += quantidade
                         print('entrada registrada com sucesso!!!')
 
+                        historico.append({
+                        'produto': opcao,
+                        'tipo': 'entrada',
+                        'quantidade': quantidade
+                        })
+                    
                 except ValueError:
                     print('digite apenas numeros')
                 break
@@ -115,7 +128,7 @@ def saida_estoque():
     if not lista:
         print('nao foi encontrado nenhum produto na lista')
     else:
-        opcao = input('nome do produto')
+        opcao = input('nome do produto: ')
 
         for i in lista:
             if opcao == i.nome:
@@ -129,12 +142,71 @@ def saida_estoque():
                         print('estoque insuficiente')
                     else:
                         i.quantidade -= quantidade
+                        print('saida registrada com sucesso!!!')
+
+                        historico.append({
+                        'produto': opcao,
+                        'tipo': 'saida',
+                        'quantidade': quantidade
+                        })
+                    
                 except ValueError:
                     print('digite apenas numeros')
                 break
     if not encontrado:
         print('produto nao encontrado')
-                    
+
+def consultar_id(): 
+    encontrado = False
+
+    if not lista:
+        print('nao foi encontrado nenhum produto na lista')
+    else:
+        try: 
+            opcao = int(input('ID produto:'))
+        except ValueError:
+            print('digite apenas numeros')
+            return 
+
+        for i in lista:
+            if opcao == i.id:
+                encontrado = True
+                print('---infromacoes do produto---')
+                print(f'nome: {i.nome}')
+                print(f'preco: {i.preco}')
+                print(f'quantidade: {i.quantidade}')
+                break
+
+    if not encontrado:
+        print('produto nao encontrado')
+
+def consultar_historico():
+    if not historico:
+        print('nao ha nenhuma movimentacao')
+    else: 
+        print('---historico---')
+        for i in historico:
+            print(f"{i['tipo']} - {i['produto']} - {i['quantidade']}")
+
+def exibir_relatorio(): 
+    print('---exibir historico---')
+    print(f'produtos cadastradios: {len(lista)}')
+    produtos_sem_estoque = 0
+    for i in lista:
+        if i.quantidade == 0:
+            produtos_sem_estoque += 1
+    print(f'produtos sem estoque: {produtos_sem_estoque}')
+
+    total_quantidade = 0
+    for i in lista:
+        total_quantidade += i.quantidade
+    print(f'unidades em estoque: {total_quantidade}')
+
+    total_preco = 0
+    for i in lista:
+        total_preco += i.preco * i.quantidade
+    print(f'valor estimado: {total_preco}')
+
 while True:
     menu_principal()
     while True:
@@ -148,10 +220,6 @@ while True:
         except ValueError:
             print('so aceitamos numeros')
             continue
-
-    if opcao == 9:
-        print('obrigado por usar meu programa')
-        break
 
     if opcao == 1:
         cadastrar_produto()
@@ -167,3 +235,16 @@ while True:
 
     if opcao == 5: 
         saida_estoque()
+
+    if opcao == 6:
+        consultar_id()
+
+    if opcao == 7:
+        consultar_historico()
+
+    if opcao == 8: 
+        exibir_relatorio()
+
+    if opcao == 9:
+        print('obrigado por usar meu programa')
+        break
